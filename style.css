@@ -1,0 +1,229 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  transition: 1s ease;
+}
+
+:root {
+  --bg-color: #0e0e1c;
+  --text-color: #ececf3;
+  --primary-color: #454ca1;
+  --secondary-color: #24286a;
+  --popup-bg-color: #24286a9f;
+
+}
+
+.activeWhiteMode {
+  --bg-color: #e4e4f1;
+  --text-color: #0c0c13;
+  --primary-color: #5e66ba;
+  --secondary-color: #9598db;
+}
+
+@media (max-width: 664px) {
+  html {
+    font-size: 9px;
+  }
+}
+
+
+.container {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  padding: 20px 40px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  margin-bottom: 40px;
+}
+
+.header h2 {
+  font-size: 3rem;
+}
+
+.header .menu {
+  font-size: 1.4rem;
+  display: flex;
+  gap: 10px;
+}
+
+.header .menu > div {
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.header .menu > div:hover {
+  color: var(--primary-color);
+}
+
+/* content */
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.content .card-style {
+  background-color: var(--primary-color);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* add */
+.content .add {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.4rem;
+}
+
+.content .add .add-note {
+  background-color: var(--secondary-color);
+  padding: 5px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.content .add .add-note i {
+  font-weight: 800;
+}
+
+.content .add .add-note:hover {
+  background-color: var(--text-color);
+  color: var(--secondary-color);
+}
+
+/* note */
+
+.content .note {
+}
+
+.content .note h3 {
+  font-size: 1.7rem;
+}
+
+.content .note p {
+  font-size: 1.3rem;
+  margin: 5px 0 25px;
+}
+
+.content .note .more {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid var(--text-color);
+  padding-top: 10px;
+  font-size: 1.5rem;
+  position: relative;
+}
+
+.content .note .more .more-potions .fa-ellipsis {
+  cursor: pointer;
+}
+
+.content .note .more .more-potions .options {
+  position: absolute;
+  right: 10px;
+  background-color: var(--secondary-color);
+  padding: 10px;
+  border-radius: 5px;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  scale: 0;
+  transition: 0.3s ease;
+}
+
+.content .note .more .more-potions:hover .options {
+  opacity: 1;
+  scale: 1;
+}
+
+.content .note .more .more-potions .options div {
+  padding: 8px;
+  transition: 0.3s ease;
+}
+
+.content .note .more .more-potions .options div:hover {
+  background-color: var(--primary-color);
+  cursor: pointer;
+}
+
+/* popup */
+
+.popup {
+  background-color: var(--popup-bg-color);
+  backdrop-filter: blur(10px);
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translate(-50%);
+  padding: 20px;
+  border-radius: 20px;
+  color: var(--text-color);
+  min-width: 400px;
+  display: none;
+}
+
+.activePopup{
+    display: block;
+}
+
+.popup .header {
+  font-size: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.popup .header i {
+  cursor: pointer;
+}
+
+.popup .content h4 {
+  font-size: 2rem;
+}
+
+.popup .content input,
+.popup .content textarea {
+  /* background-color: var(--text-color); */
+  padding: 5px 8px;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  margin-top: 10px;
+  width: 100%;
+  font-size: 1.5rem;
+}
+
+.popup .content textarea {
+  height: 80px;
+}
+
+.popup .content .btn {
+  border: 2px solid var(--text-color);
+  width: fit-content;
+  padding: 10px 20px;
+  margin: auto;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: 0.3s ease;
+}
+
+.popup .content .btn:hover {
+  background-color: var(--text-color);
+  color: var(--secondary-color);
+}
